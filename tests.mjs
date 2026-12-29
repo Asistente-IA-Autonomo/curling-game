@@ -1,6 +1,6 @@
 // Node tests for the curling engine: node tests.mjs
 import { createRequire } from 'node:module';
-const E = createRequire(import.meta.url)('./engine.js');
+const E = createRequire(import.meta.url)('./game/engine.js');
 
 let pass = 0, fail = 0;
 function check(name, cond, detail = '') {

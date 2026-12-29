@@ -46,7 +46,7 @@ for the screenshots.
 
 ## How to play
 
-Open `index.html` in a browser (double-click works; no server needed).
+Open `game/index.html` in a browser (double-click works; no server needed).
 
 - **Aim**: move the mouse over the sheet (or ←/→, or the angle slider). The
   dotted line is the simulated path, including curl, with the predicted
@@ -79,7 +79,7 @@ variable accuracy, and sweeps its own stones when they look light.
   knocked past the back line or off the side are out of play.
 - Match winner after End 4, with a restart button.
 
-## Physics (engine.js)
+## Physics (game/engine.js)
 
 World units are metres; the button is at y = 10.5 m from the hack.
 
@@ -96,12 +96,17 @@ World units are metres; the button is at y = 10.5 m from the hack.
 
 ## Architecture
 
-- `engine.js` — pure physics + scoring (distance to button, house ranking,
-  score, hammer, friction/curl stepping, collisions). No DOM; shared by the
-  browser and the Node tests.
-- `game.js` — canvas rendering (sheet, house, stones, brush trail, power
-  meter), game flow (turns, ends, hammer, AI), evidence panel, input.
-- `index.html` / `styles.css` — page shell and layout.
+- `game/engine.js` — pure physics + scoring (distance to button, house
+  ranking, score, hammer, friction/curl stepping, collisions). No DOM;
+  shared by the browser and the Node tests.
+- `game/game.js` — canvas rendering (sheet, house, stones, brush trail,
+  power meter), game flow (turns, ends, hammer, AI), evidence panel, input.
+- `game/index.html` / `game/styles.css` — page shell and layout.
+- `main.ts` — Node 22 build entry: copies `game/` and `screenshots/` to the
+  output directory (`MAKEFUN_OUTPUT_DIR`, default `/output`) and writes
+  `dossier.json` there.
+- `vendor/makefun-game.ts` — the make.fun game library, copied unchanged
+  from the bounty kit.
 - `tests.mjs` — Node test suite for the engine.
 
 ## Tests
