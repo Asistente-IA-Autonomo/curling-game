@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Curling — Draw to the Button</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div class="title">
+    <h1>🥌 Curling — Draw to the Button</h1>
+    <p>You are <b class="red-t">RED</b> vs the AI's <b class="yel-t">YELLOW</b> · 8 stones per team per end · 4 ends · no network, static files only</p>
+  </div>
+  <div class="pills">
+    <span class="pill" id="pill-end">END 3 / 4</span>
+    <span class="pill hammer" id="pill-hammer">🔨 HAMMER: RED (last stone)</span>
+    <span class="pill" id="pill-score">RED 2 — 1 YELLOW</span>
+    <span class="pill live" id="pill-live">● RED LYING 2</span>
+  </div>
+</header>
+
+<main>
+  <section class="sheet-card">
+    <canvas id="sheet" width="500" height="820"></canvas>
+    <div class="sheet-foot" id="status-line">Aim with the mouse, hold to charge power, release to deliver.</div>
+  </section>
+
+  <aside>
+    <div class="card">
+      <h2>Scoreboard — points per end</h2>
+      <table id="score-table"></table>
+      <p class="rule">Rule: only the team with the stone closest to the button scores — 1 point per stone closer than the opponent's best. The hammer (last stone) goes to the team that did not score.</p>
+    </div>
+
+    <div class="card">
+      <h2>Turn &amp; stones remaining</h2>
+      <div id="turn-line"></div>
+      <div class="remain"><span class="red-t">RED</span><div class="dots" id="dots-red"></div><b id="remain-red"></b></div>
+      <div class="remain"><span class="yel-t">YELLOW</span><div class="dots" id="dots-yellow"></div><b id="remain-yellow"></b></div>
+    </div>
+
+    <div class="card">
+      <h2>House ranking — distance to the button</h2>
+      <ol id="ranking"></ol>
+      <p class="hint">✓ = scoring right now. Distances are centre-to-button, measured live from the physics state.</p>
+    </div>
+
+    <div class="card">
+      <h2>Shot log — every delivery measured</h2>
+      <table id="shot-log"></table>
+    </div>
+
+    <div class="card controls">
+      <h2>Delivery controls</h2>
+      <label>Power <b id="power-val">65%</b> — predicted stop <b id="power-stop">10.5 m</b> (button = 10.5 m)
+        <input type="range" id="power" min="5" max="100" value="65"></label>
+      <label>Aim angle <b id="angle-val">0.0°</b>
+        <input type="range" id="angle" min="-60" max="60" value="0"></label>
+      <div class="curl-row">Handle / curl:
+        <button id="curl-left">↩ curl left</button>
+        <button id="curl-none" class="on">straight</button>
+        <button id="curl-right">curl right ↪</button>
+      </div>
+      <div class="btn-row">
+        <button id="throw" class="primary">Deliver stone (Space)</button>
+        <button id="sweep">Hold to sweep 🧹</button>
+      </div>
+      <div class="btn-row">
+        <button id="next-end" class="hidden">Start next end →</button>
+        <button id="reset">↺ Restart match</button>
+        <button id="demo">Reload demo position</button>
+      </div>
+      <p class="hint">Mouse: move = aim · hold = charge power · release = throw · hold while sliding = <b>sweep</b>.
+      Keys: ←/→ aim · ↑/↓ power · A/D curl · Space throw/sweep · R restart.</p>
+    </div>
+
+  </aside>
+</main>
+
+<script src="engine.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
